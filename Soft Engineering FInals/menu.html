@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Ericzon's Coffee</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="images/360_F_1459244193_ovlRaPxv8hzw6ZjnvV7ipfcMe9FU22g1.jpg" alt="Ericzon's Coffee Logo">
+            <span>Ericzon's Coffee</span>
+        </a>
+        <div class="nav-links">
+            <a href="menu.html">Menu</a>
+            <a href="locations.html">Locations</a>
+            <a href="about-us.html">About Us</a>
+        </div>
+        <div class="nav-actions">
+            <div class="cart-icon-container">
+                <img src="https://api.iconify.design/material-symbols/shopping-cart-outline.svg?color=%234a4a4a" alt="Cart" id="cartIcon">
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <button class="btn btn-light" id="signInBtn">Sign In</button>
+            <button class="btn btn-dark" id="joinNowBtn">Join Now</button>
+        </div>
+    </nav>
+
+    <header class="page-header" style="background-image: url('images/caffe_americano.jpg');">
+        <div class="header-overlay"><h1>Our Menu</h1></div>
+    </header>
+
+    <main>
+        <section class="menu-section">
+            <div class="menu-grid" id="menuGrid">
+                <div class="product-card" data-name="Caramel Iced Latte" data-price="150" data-img="images/9ff809d4ce54f3028be1771c0ad5f169.jpg">
+                    <img src="images/9ff809d4ce54f3028be1771c0ad5f169.jpg" alt="Caramel Iced Latte">
+                    <h3>Caramel Iced Latte</h3>
+                    <div class="card-footer">
+                        <p class="price">₱150.00</p>
+                        <button class="btn btn-order">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Classic Cold Brew" data-price="140" data-img="images/aa98f3e1861d5d63ed43089556c66c83.jpg">
+                    <img src="images/aa98f3e1861d5d63ed43089556c66c83.jpg" alt="Classic Cold Brew">
+                    <h3>Classic Cold Brew</h3>
+                    <div class="card-footer">
+                        <p class="price">₱140.00</p>
+                        <button class="btn btn-order">Order Now</button>
+                    </div>
+                </div>
+                 <div class="product-card" data-name="Vanilla Sweet Cream" data-price="165" data-img="images/NSEATS_bulacancoffee-38.jpg">
+                    <img src="images/NSEATS_bulacancoffee-38.jpg" alt="Vanilla Sweet Cream">
+                    <h3>Vanilla Sweet Cream</h3>
+                    <div class="card-footer">
+                        <p class="price">₱165.00</p>
+                        <button class="btn btn-order">Order Now</button>
+                    </div>
+                </div>
+                 <div class="product-card" data-name="Mocha Frappuccino" data-price="170" data-img="images/mocha-frappuccino-1.jpg">
+                    <img src="images/mocha-frappuccino-1.jpg" alt="Mocha Frappuccino">
+                    <h3>Mocha Frappuccino</h3>
+                    <div class="card-footer">
+                        <p class="price">₱170.00</p>
+                        <button class="btn btn-order">Order Now</button>
+                    </div>
+                </div>
+                 <div class="product-card" data-name="Americano" data-price="120" data-img="images/caffe_americano.jpg">
+                    <img src="images/caffe_americano.jpg" alt="Caffe Americano">
+                    <h3>Americano</h3>
+                    <div class="card-footer">
+                        <p class="price">₱120.00</p>
+                        <button class="btn btn-order">Order Now</button>
+                    </div>
+                </div>
+                 <div class="product-card" data-name="Matcha Latte" data-price="160" data-img="images/Matcha-cream-cheese-latte-2-683x1024.jpg">
+                    <img src="images/Matcha-cream-cheese-latte-2-683x1024.jpg" alt="Matcha Cream Cheese Latte">
+                    <h3>Matcha Latte</h3>
+                    <div class="card-footer">
+                        <p class="price">₱160.00</p>
+                        <button class="btn btn-order">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content order-modal-content">
+            <span class="close-btn" id="closeOrderModal">×</span>
+            <img id="modalImg" src="" alt="Product Image">
+            <h2 id="modalName">Product Name</h2>
+            <p class="price" id="modalPrice">₱0.00</p>
+            <div class="quantity-selector">
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" value="1" min="1">
+            </div>
+            <button id="addToCartBtn" class="btn btn-primary">Add to Cart</button>
+        </div>
+    </div>
+    
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <span class="close-btn" id="closeCartModal">×</span>
+            <h2>Your Cart</h2>
+            <div id="cartItemsList"></div>
+            <div class="cart-total">
+                <h3>Total: <span id="cartTotal">₱0.00</span></h3>
+            </div>
+            <button id="checkoutBtn" class="btn btn-primary">Proceed to Checkout</button>
+        </div>
+    </div>
+    
+    <div id="signInModal" class="modal">
+        <div class="modal-content auth-modal" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+            <span class="close-btn" id="closeSignInModal">&times;</span>
+            <div class="auth-icon"><img src="https://api.iconify.design/solar/user-circle-bold-duotone.svg?color=%23ffffff" alt="User Icon"></div>
+            <h2>User Login</h2>
+            <form id="signInForm">
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/mail-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="text" id="signInIdentifier" placeholder="Email or Username" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/lock-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="password" id="signInPassword" placeholder="Password" required>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me"><input type="checkbox"> Remember me</label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-auth">LOGIN</button>
+            </form>
+            <p class="switch-form-text">Don't have an account? <a href="#" id="showJoinNow">Join now</a></p>
+        </div>
+    </div>
+
+    <div id="joinNowModal" class="modal">
+        <div class="modal-content auth-modal" style="background: linear-gradient(135deg, #a6c1ee 0%, #fbc2eb 100%);">
+            <span class="close-btn" id="closeJoinNowModal">&times;</span>
+             <div class="auth-icon"><img src="https://api.iconify.design/solar/user-plus-bold-duotone.svg?color=%23ffffff" alt="User Plus Icon"></div>
+            <h2>Create Account</h2>
+            <form id="joinNowForm">
+                 <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/person-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="text" id="joinUsername" placeholder="Username" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/mail-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="email" id="joinEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/lock-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="password" id="joinPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-auth">CREATE ACCOUNT</button>
+            </form>
+            <p class="switch-form-text">Already have an account? <a href="#" id="showSignIn">Sign in</a></p>
+        </div>
+    </div>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>About Us</h4>
+            <p>Bringing you the finest coffee since 2025. Ericzon's Coffee is a place of warmth, community, and perfectly roasted beans.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="locations.html">Locations</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/ericzon.santos.madarang" target="_blank" rel="noopener noreferrer">
+                    <img src="https://api.iconify.design/bxl/facebook-circle.svg?color=white" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com/starbucks/?hl=en" target="_blank" rel="noopener noreferrer">
+                    <img src="https://api.iconify.design/bxl/instagram-alt.svg?color=white" alt="Instagram">
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        © 2025 Ericzon's Coffee | All Rights Reserved
+    </div>
+</footer>
+    
+    <script src="script.js"></script>
+    <script src="order-script.js"></script>
+</body>
+</html>

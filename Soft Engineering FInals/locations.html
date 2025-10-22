@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations - Ericzon's Coffee</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+    
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="images/360_F_1459244193_ovlRaPxv8hzw6ZjnvV7ipfcMe9FU22g1.jpg" alt="Ericzon's Coffee Logo">
+            <span>Ericzon's Coffee</span>
+        </a>
+        <div class="nav-links">
+            <a href="menu.html">Menu</a>
+            <a href="locations.html">Locations</a>
+            <a href="about-us.html">About Us</a>
+        </div>
+         <div class="nav-actions">
+            <div class="cart-icon-container">
+                <img src="https://api.iconify.design/material-symbols/shopping-cart-outline.svg?color=%234a4a4a" alt="Cart" id="cartIcon">
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <button class="btn btn-light" id="signInBtn">Sign In</button>
+            <button class="btn btn-dark" id="joinNowBtn">Join Now</button>
+        </div>
+    </nav>
+
+    <header class="page-header" style="background-image: url('images/WyliesCoffee_Speciality_Coffee_London_8.webp');">
+        <div class="header-overlay">
+            <h1>Our Stores</h1>
+        </div>
+    </header>
+    
+    <main>
+        <section class="store-locator-section">
+            <h2 data-aos="fade-up">Find an Ericzon's Coffee Near You</h2>
+            
+            <div class="map-container" data-aos="fade-up" data-aos-delay="100">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.218528828987!2d121.04543131535499!3d14.64366698977501!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7a122045a19%3A0x8672151852a3924a!2sQuezon%20Memorial%2C%20Circle!5e0!3m2!1sen!2sph!4v1666492800000" 
+                    width="600" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <div class="store-list">
+                <div class="store-category" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Metro Manila</h3>
+                    <div class="store-item"><h4>Ericzon's - Quezon City</h4><p><strong>Address:</strong> 123 Tomas Morato Ave, Quezon City</p><p><strong>Hours:</strong> 7:00 AM - 11:00 PM Daily</p></div>
+                    <div class="store-item"><h4>Ericzon's - Makati CBD</h4><p><strong>Address:</strong> 456 Ayala Ave, Makati City</p><p><strong>Hours:</strong> 6:30 AM - 10:00 PM Weekdays</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <div id="signInModal" class="modal">
+        <div class="modal-content auth-modal" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+            <span class="close-btn" id="closeSignInModal">×</span>
+            <div class="auth-icon"><img src="https://api.iconify.design/solar/user-circle-bold-duotone.svg?color=%23ffffff" alt="User Icon"></div>
+            <h2>User Login</h2>
+            <form id="signInForm">
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/mail-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="text" id="signInIdentifier" placeholder="Email or Username" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/lock-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="password" id="signInPassword" placeholder="Password" required>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me"><input type="checkbox"> Remember me</label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-auth">LOGIN</button>
+            </form>
+            <p class="switch-form-text">Don't have an account? <a href="#" id="showJoinNow">Join now</a></p>
+        </div>
+    </div>
+
+    <div id="joinNowModal" class="modal">
+        <div class="modal-content auth-modal" style="background: linear-gradient(135deg, #a6c1ee 0%, #fbc2eb 100%);">
+            <span class="close-btn" id="closeJoinNowModal">×</span>
+             <div class="auth-icon"><img src="https://api.iconify.design/solar/user-plus-bold-duotone.svg?color=%23ffffff" alt="User Plus Icon"></div>
+            <h2>Create Account</h2>
+            <form id="joinNowForm">
+                 <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/person-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="text" id="joinUsername" placeholder="Username" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/mail-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="email" id="joinEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/lock-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="password" id="joinPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-auth">CREATE ACCOUNT</button>
+            </form>
+            <p class="switch-form-text">Already have an account? <a href="#" id="showSignIn">Sign in</a></p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>About Us</h4>
+            <p>Bringing you the finest coffee since 2025. Ericzon's Coffee is a place of warmth, community, and perfectly roasted beans.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="locations.html">Locations</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/ericzon.santos.madarang" target="_blank" rel="noopener noreferrer">
+                    <img src="https://api.iconify.design/bxl/facebook-circle.svg?color=white" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com/starbucks/?hl=en" target="_blank" rel="noopener noreferrer">
+                    <img src="https://api.iconify.design/bxl/instagram-alt.svg?color=white" alt="Instagram">
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        © 2025 Ericzon's Coffee | All Rights Reserved
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+    <script src="order-script.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>AOS.init({duration: 800, once: true});</script>
+</body>
+</html>
